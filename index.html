@@ -2408,7 +2408,7 @@
 <tr style="height:217px">
 <td rowspan="2" style="border:1px solid #000;text-align:center;vertical-align:middle;">1</td>
 <td style="border:1px solid #000;text-align:left;vertical-align:top;">Model {machineModel} laser machine&#10;({laserTube} laser tube)&#10;1.Ruida 8445 control system&#10;2.Linear Guides 15mm&#10;3.Red light positioning&#10;4.57 stepper motor&#10;5.Leadshine driver&#10;6. Front and rear feed inlets&#10;7.{platform} work table&#10;8.Plywood box packaging&#10;9..Electric lifting 22cm</td>
-<td style="border:1px solid #000;text-align:center;"></td>
+<td style="border:1px solid #000;text-align:center;vertical-align:middle;">{productImage}</td>
 <td rowspan="2" style="border:1px solid #000;text-align:center;vertical-align:middle;">{packingSize} cm&#10;&#10;{CBM}&#10;&#10;{actualWeight}</td>
 <td rowspan="2" style="border:1px solid #000;text-align:center;vertical-align:middle;">1</td>
 <td rowspan="2" style="border:1px solid #000;text-align:center;vertical-align:middle;">{totalUSD}</td>
@@ -2445,6 +2445,29 @@
             factoryAddress: 'Liaocheng, Shandong Province',
             bank: 'Beneficiary Name: Shandong Kehui Laser Equipment Co., Ltd.\nBeneficiary Account Number: 63003927292\nSwift Code: CHASHKHH or CHASHKHHXXX\nCountry/Region: HongKong\nBeneficiary Address: 26/F., TOWER ONE, TIMES SQUARE 1 MATHESON STREET CAUSEWAY BAY HK\nBeneficiary Bank: JPMorgan Chase Bank, N.A., Hong Kong Branch\nBeneficiary Bank Address: The Quayside, 18/F Tower 1, 77 Hoi Bun Road, Kwun Tong, Hong Kong\nBank Code: 007\nBranch Code: 863'
         };
+
+        // 产品图片配置：GitHub Pages 同源按需加载，导出时只内嵌当前机型的一张图
+        // 图片命名：系列前缀小写 + '-' + 型号小写，例如 a-9060a.png、c-1390c.png
+        // 图片不存在、加载超时或本地 file:// 打开时自动留空，不影响发票其他内容
+        const PRODUCT_IMAGE_CONFIG = {
+            enabled: true,
+            basePath: './images/machines/',
+            timeout: 4000,
+            maxWidth: 200,
+            maxHeight: 190,
+            seriesPrefix: {
+                'A': 'a',
+                'B1': 'b1',
+                'C': 'c',
+                '1325C': '1325c',
+                'XC': 'xc',
+                'New Desktop': 'desktop',
+                'Fiber': 'fiber',
+                'UV': 'uv',
+                'Co2 RF': 'co2rf'
+            }
+        };
+        const productImageCache = new Map();
 
         // 数据版本号：每次修改 DEFAULT_DATA（机器/配件价格）或 DEFAULT_TEMPLATES（模板）后，
         // 必须同时更新此版本号，用户刷新页面才会自动加载新数据。
@@ -4430,13 +4453,18 @@
                         
 
                         
-                        // 下载形式发票按钮
-                        document.getElementById('selectTemplateBtn').addEventListener('click', function() {
+                        // 下载形式发票按钮（取图为异步，期间禁用按钮防止重复下载）
+                        document.getElementById('selectTemplateBtn').addEventListener('click', async function() {
+                            const button = this;
+                            if (button.disabled) return;
+                            button.disabled = true;
                             try {
-                                KHQuoteSystem.QuoteController.downloadInvoice();
+                                await KHQuoteSystem.QuoteController.downloadInvoice();
                             } catch (error) {
                                 console.error('下载形式发票失败:', error);
                                 NotificationModule.showError('下载形式发票失败');
+                            } finally {
+                                button.disabled = false;
                             }
                         });
                         
@@ -5129,9 +5157,90 @@
             },
 
             // ------------------------------------------------------
+            // 产品图片：按系列和型号生成文件名，取图失败时返回空字符串
+            // ------------------------------------------------------
+            getProductImageUrl(series, model) {
+                if (!series || !model) return '';
+                const prefix = PRODUCT_IMAGE_CONFIG.seriesPrefix[series];
+                if (!prefix) return '';
+                const normalizedModel = String(model).trim().toLowerCase()
+                    .replace(/\s+/g, '-')
+                    .replace(/\//g, '_')
+                    .replace(/[()（）]/g, '');
+                return PRODUCT_IMAGE_CONFIG.basePath + prefix + '-' + normalizedModel + '.png';
+            },
+
+            async loadProductImageDataUrl(series, model) {
+                if (!PRODUCT_IMAGE_CONFIG.enabled || window.location.protocol === 'file:') return '';
+                const url = this.getProductImageUrl(series, model);
+                if (!url) return '';
+                if (productImageCache.has(url)) return productImageCache.get(url);
+
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), PRODUCT_IMAGE_CONFIG.timeout);
+                try {
+                    const response = await fetch(url, {
+                        signal: controller.signal,
+                        cache: 'force-cache'
+                    });
+                    if (!response.ok) return '';
+                    const blob = await response.blob();
+                    if (!blob.type.startsWith('image/') || blob.size === 0) return '';
+
+                    const rawDataUrl = await new Promise((resolve, reject) => {
+                        const reader = new FileReader();
+                        reader.onload = () => resolve(reader.result);
+                        reader.onerror = reject;
+                        reader.readAsDataURL(blob);
+                    });
+                    // Excel 会忽略 <img> 的 CSS 尺寸，必须先缩放位图本身；
+                    // 同时把原始大图压缩到单元格大小，避免导出的 xls 过大
+                    const dataUrl = await this.resizeProductImage(rawDataUrl);
+                    if (!dataUrl) return '';
+                    productImageCache.set(url, dataUrl);
+                    return dataUrl;
+                } catch (error) {
+                    console.warn('产品图片加载失败，已按空白处理:', url, error);
+                    return '';
+                } finally {
+                    clearTimeout(timer);
+                }
+            },
+
+            resizeProductImage(dataUrl) {
+                return new Promise(resolve => {
+                    const img = new Image();
+                    img.onload = () => {
+                        try {
+                            const scale = Math.min(
+                                PRODUCT_IMAGE_CONFIG.maxWidth / img.naturalWidth,
+                                PRODUCT_IMAGE_CONFIG.maxHeight / img.naturalHeight,
+                                1
+                            );
+                            const canvas = document.createElement('canvas');
+                            canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+                            canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+                            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                            resolve(canvas.toDataURL('image/png'));
+                        } catch (error) {
+                            console.warn('产品图片缩放失败，已按空白处理:', error);
+                            resolve('');
+                        }
+                    };
+                    img.onerror = () => resolve('');
+                    img.src = dataUrl;
+                });
+            },
+
+            buildProductImageHtml(dataUrl) {
+                if (!dataUrl) return '';
+                return `<img src="${dataUrl}">`;
+            },
+
+            // ------------------------------------------------------
             // 公共方法：下载形式发票（.xls，保持原模板版式，变量自动填充）
             // ------------------------------------------------------
-            downloadInvoice() {
+            async downloadInvoice() {
                 const currentQuote = KHQuoteSystem.DataModule.getCurrentQuote();
                 const products = KHQuoteSystem.DataModule.getProducts();
                 const exchangeRate = KHQuoteSystem.DataModule.getExchangeRate();
@@ -5170,9 +5279,15 @@
                 const nl2br = s => String(s == null ? '' : s)
                     .replace(/\r\n/g, '\n').split('\n').join('&#10;');
 
+                // 仅取当前机型图片；缺图或超时自动留空，不阻塞下载
+                const productImage = this.buildProductImageHtml(
+                    await this.loadProductImageDataUrl(currentQuote.selectedSeries, currentQuote.selectedModel)
+                );
+
                 const vars = {
                     invoiceNo,
                     invoiceDate,
+                    productImage,
                     machineModel: baseVars.machineModel || '',
                     laserTube: baseVars.laserTube || '-',
                     platform: baseVars.platform || '-',
