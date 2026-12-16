@@ -2383,7 +2383,7 @@
         const INVOICE_TEMPLATE_CONTENT = `
 <table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;font-family:Arial;font-size:11pt;width:860px;table-layout:fixed;">
 <colgroup>
-<col style="width:35px"><col style="width:245px"><col style="width:237px"><col style="width:118px"><col style="width:56px"><col style="width:79px"><col style="width:90px">
+<col style="width:35px"><col style="width:245px"><col style="width:225px"><col style="width:118px"><col style="width:68px"><col style="width:79px"><col style="width:90px">
 </colgroup>
 <tr style="height:25px"><td colspan="7" style="text-align:center;font-size:16pt;">山东科绘激光设备有限公司</td></tr>
 <tr style="height:31px"><td colspan="7" style="text-align:center;font-size:14pt;">Shandong Kehui Laser Equipment Co., Ltd</td></tr>
@@ -2457,8 +2457,8 @@
             // 首次访问没有缓存时可能较慢，30 秒超时；失败仅留空，不影响发票其他内容
             timeout: 30000,
             // 画布尺寸与模板单元格（237×217 / 237×176）一致，透明底保证单元格边框透出
-            productBox: { width: 236, height: 216, padding: 6 },
-            chillerBox: { width: 236, height: 175, padding: 6 },
+            productBox: { width: 224, height: 216, padding: 6 },
+            chillerBox: { width: 224, height: 175, padding: 6 },
             // 近白像素归一为纯白，避免照片底色发灰；阈值越高越保守
             whitePoint: 240,
             // 公章：锚定在银行信息行，靠透明留白把印章抬到签署行上方
@@ -5377,7 +5377,7 @@
 
                 const fullHtml = '<html xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">'
                     + '<head><meta charset="UTF-8">'
-                    + '<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Proforma Invoice</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->'
+                    + '<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Proforma Invoice</x:Name><x:WorksheetOptions><x:DoNotDisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->'
                     + '</head><body>' + html + '</body></html>';
 
                 const blob = new Blob(['\ufeff', fullHtml], { type: 'application/vnd.ms-excel' });
