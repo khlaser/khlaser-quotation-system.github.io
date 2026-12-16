@@ -2410,8 +2410,8 @@
 <td style="border:1px solid #000;text-align:left;vertical-align:top;">Model {machineModel} laser machine&#10;({laserTube} laser tube)&#10;1.Ruida 8445 control system&#10;2.Linear Guides 15mm&#10;3.Red light positioning&#10;4.57 stepper motor&#10;5.Leadshine driver&#10;6. Front and rear feed inlets&#10;7.{platform} work table&#10;8.Plywood box packaging&#10;9..Electric lifting 22cm</td>
 <td style="border:1px solid #000;text-align:center;vertical-align:middle;">{productImage}</td>
 <td rowspan="2" style="border:1px solid #000;text-align:center;vertical-align:middle;">{packingSize} cm&#10;&#10;{CBM}&#10;&#10;{actualWeight}</td>
-<td rowspan="2" style="border:1px solid #000;text-align:center;vertical-align:middle;">1</td>
-<td rowspan="2" style="border:1px solid #000;text-align:center;vertical-align:middle;">{totalUSD}</td>
+<td rowspan="2" style="border:1px solid #000;text-align:center;vertical-align:middle;">{quantity}</td>
+<td rowspan="2" style="border:1px solid #000;text-align:center;vertical-align:middle;">{unitPrice}</td>
 <td rowspan="2" style="border:1px solid #000;text-align:center;vertical-align:middle;">{totalUSD}</td>
 </tr>
 <tr style="height:176px">
@@ -5315,6 +5315,9 @@
                 const machine = currentQuote.selectedMachine;
                 const totalUSD = String(calculated.totalUSD).replace(/,/g, '');
                 const amountStr = (parseFloat(totalUSD) || 0).toFixed(2);
+                // 数量大于 1 时：E 列填实际数量，F 列单价=整单总额/数量，G 列金额仍为整单总额
+                const quantity = Math.max(1, parseInt(currentQuote.quantity, 10) || 1);
+                const unitPrice = ((parseFloat(totalUSD) || 0) / quantity).toFixed(2);
 
                 const now = new Date();
                 const pad = n => String(n).padStart(2, '0');
@@ -5363,7 +5366,9 @@
                     waterCooler: baseVars.waterCooler || '未选择',
                     airPump: baseVars.airPump || '-',
                     fan: baseVars.fan || '-',
-                    // 模板中数量固定为 1，单价与金额均取整单美元总额
+                    // 数量、单价、金额：金额与 TOTAL 行均取整单美元总额
+                    quantity: String(quantity),
+                    unitPrice,
                     totalUSD: amountStr,
                     amountInWords: Utils.numberToEnglishWords(amountStr),
                     factoryAddress: INVOICE_STATIC.factoryAddress,
