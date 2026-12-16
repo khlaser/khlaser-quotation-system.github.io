@@ -2416,7 +2416,7 @@
 </tr>
 <tr style="height:176px">
 <td style="border:1px solid #000;text-align:left;vertical-align:top;">Standard accessories：&#10;①{waterCooler} Industry Chiller&#10;②{airPump} air pump&#10;③Maintenance tool &#10;④{fan} exhaust fan &#10;⑤Rubber smoke exhaust pipe &#10;⑥Power cord &#10;⑦Data transmission line&#10;⑧USB flash drive and Software</td>
-<td style="border:1px solid #000;text-align:center;"></td>
+<td style="border:1px solid #000;text-align:center;vertical-align:middle;">{chillerImage}</td>
 </tr>
 <tr style="height:25px">
 <td colspan="2" style="border:1px solid #000;text-align:left;font-weight:bold;vertical-align:middle;">TOTAL</td>
@@ -2433,7 +2433,7 @@
 <td colspan="5" style="border:1px solid #000;text-align:left;">{factoryAddress}</td>
 </tr>
 <tr style="height:20px"><td colspan="7" style="border:1px solid #000;border-top:none;text-align:left;font-weight:bold;">BANK&nbsp; INFORMATION:</td></tr>
-<tr style="height:184px"><td colspan="7" style="border:1px solid #000;text-align:left;vertical-align:top;">{bankBlock}</td></tr>
+<tr style="height:184px"><td colspan="7" style="border:1px solid #000;text-align:left;vertical-align:top;">{bankBlock}{sealImage}</td></tr>
 <tr style="height:80px">
 <td colspan="6" style="border:1px solid #000;text-align:left;font-weight:bold;vertical-align:middle;">Shandong Kehui Laser Equipment Co., Ltd</td>
 <td style="border:1px solid #000;text-align:left;vertical-align:middle;">THE BUYER:</td>
@@ -2452,9 +2452,17 @@
         const PRODUCT_IMAGE_CONFIG = {
             enabled: true,
             basePath: './images/machines/',
-            timeout: 4000,
-            maxWidth: 200,
-            maxHeight: 190,
+            chillerPath: './images/chillers/',
+            sealPath: './images/seal/',
+            // 首次访问没有缓存时可能较慢，30 秒超时；失败仅留空，不影响发票其他内容
+            timeout: 30000,
+            // 画布尺寸与模板单元格（237×217 / 237×176）一致，透明底保证单元格边框透出
+            productBox: { width: 236, height: 216, padding: 6 },
+            chillerBox: { width: 236, height: 175, padding: 6 },
+            // 近白像素归一为纯白，避免照片底色发灰；阈值越高越保守
+            whitePoint: 240,
+            // 公章：锚定在银行信息行，靠透明留白把印章抬到签署行上方
+            seal: { enabled: true, size: 120, offsetX: 175, offsetY: 130 },
             seriesPrefix: {
                 'A': 'a',
                 'B1': 'b1',
@@ -5170,60 +5178,105 @@
                 return PRODUCT_IMAGE_CONFIG.basePath + prefix + '-' + normalizedModel + '.png';
             },
 
-            async loadProductImageDataUrl(series, model) {
-                if (!PRODUCT_IMAGE_CONFIG.enabled || window.location.protocol === 'file:') return '';
-                const url = this.getProductImageUrl(series, model);
-                if (!url) return '';
+            // 水冷机图片：型号归一化命名，CW5200 → cw5200.png，S&ACW5200 → sacw5200.png
+            getChillerImageUrl(waterCooler) {
+                if (!waterCooler) return '';
+                const normalized = String(waterCooler.model || waterCooler.name || '')
+                    .toLowerCase().replace(/[^a-z0-9]/g, '');
+                if (!normalized) return '';
+                return PRODUCT_IMAGE_CONFIG.chillerPath + normalized + '.png';
+            },
+
+            async loadImageDataUrl(url) {
+                if (!PRODUCT_IMAGE_CONFIG.enabled || !url) return '';
+                // 本地 file:// 打开时浏览器禁止读取同目录图片，直接留空
+                if (window.location.protocol === 'file:') return '';
                 if (productImageCache.has(url)) return productImageCache.get(url);
 
                 const controller = new AbortController();
                 const timer = setTimeout(() => controller.abort(), PRODUCT_IMAGE_CONFIG.timeout);
                 try {
-                    const response = await fetch(url, {
-                        signal: controller.signal,
-                        cache: 'force-cache'
-                    });
+                    const response = await fetch(url, { signal: controller.signal });
                     if (!response.ok) return '';
                     const blob = await response.blob();
                     if (!blob.type.startsWith('image/') || blob.size === 0) return '';
 
-                    const rawDataUrl = await new Promise((resolve, reject) => {
+                    const dataUrl = await new Promise((resolve, reject) => {
                         const reader = new FileReader();
                         reader.onload = () => resolve(reader.result);
                         reader.onerror = reject;
                         reader.readAsDataURL(blob);
                     });
-                    // Excel 会忽略 <img> 的 CSS 尺寸，必须先缩放位图本身；
-                    // 同时把原始大图压缩到单元格大小，避免导出的 xls 过大
-                    const dataUrl = await this.resizeProductImage(rawDataUrl);
-                    if (!dataUrl) return '';
                     productImageCache.set(url, dataUrl);
                     return dataUrl;
                 } catch (error) {
-                    console.warn('产品图片加载失败，已按空白处理:', url, error);
+                    console.warn('图片加载失败，已按空白处理:', url, error);
                     return '';
                 } finally {
                     clearTimeout(timer);
                 }
             },
 
-            resizeProductImage(dataUrl) {
+            // Excel 导入 HTML 时会忽略 CSS 尺寸与偏移，图片一律贴单元格左上角并按原始像素显示，
+            // 所以必须把图案居中画到与单元格同尺寸的透明画布上：既居中，又不会压住单元格边框
+            renderImageToBox(dataUrl, box) {
+                return new Promise(resolve => {
+                    if (!dataUrl) { resolve(''); return; }
+                    const img = new Image();
+                    img.onload = () => {
+                        try {
+                            const canvas = document.createElement('canvas');
+                            canvas.width = box.width;
+                            canvas.height = box.height;
+                            const ctx = canvas.getContext('2d');
+                            const scale = Math.min(
+                                (box.width - box.padding * 2) / img.naturalWidth,
+                                (box.height - box.padding * 2) / img.naturalHeight
+                            );
+                            const w = Math.max(1, Math.round(img.naturalWidth * scale));
+                            const h = Math.max(1, Math.round(img.naturalHeight * scale));
+                            ctx.drawImage(img, Math.round((box.width - w) / 2), Math.round((box.height - h) / 2), w, h);
+                            this.normalizeWhitePoint(ctx, box.width, box.height);
+                            resolve(canvas.toDataURL('image/png'));
+                        } catch (error) {
+                            console.warn('图片绘制失败，已按空白处理:', error);
+                            resolve('');
+                        }
+                    };
+                    img.onerror = () => resolve('');
+                    img.src = dataUrl;
+                });
+            },
+
+            // 近白像素归一为纯白，消除照片底色的灰蒙感，与纸张白色一致
+            normalizeWhitePoint(ctx, width, height) {
+                const threshold = PRODUCT_IMAGE_CONFIG.whitePoint;
+                if (!threshold) return;
+                const imageData = ctx.getImageData(0, 0, width, height);
+                const px = imageData.data;
+                for (let i = 0; i < px.length; i += 4) {
+                    if (px[i + 3] > 0 && px[i] >= threshold && px[i + 1] >= threshold && px[i + 2] >= threshold) {
+                        px[i] = 255; px[i + 1] = 255; px[i + 2] = 255; px[i + 3] = 255;
+                    }
+                }
+                ctx.putImageData(imageData, 0, 0);
+            },
+
+            // 公章：画布上部留透明空白，使印章落在签署行文字上方并浮于文字之上
+            renderSeal(dataUrl) {
+                const seal = PRODUCT_IMAGE_CONFIG.seal;
+                if (!dataUrl || !seal.enabled) return Promise.resolve('');
                 return new Promise(resolve => {
                     const img = new Image();
                     img.onload = () => {
                         try {
-                            const scale = Math.min(
-                                PRODUCT_IMAGE_CONFIG.maxWidth / img.naturalWidth,
-                                PRODUCT_IMAGE_CONFIG.maxHeight / img.naturalHeight,
-                                1
-                            );
                             const canvas = document.createElement('canvas');
-                            canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
-                            canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
-                            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                            canvas.width = seal.offsetX + seal.size;
+                            canvas.height = seal.offsetY + seal.size;
+                            canvas.getContext('2d').drawImage(img, seal.offsetX, seal.offsetY, seal.size, seal.size);
                             resolve(canvas.toDataURL('image/png'));
                         } catch (error) {
-                            console.warn('产品图片缩放失败，已按空白处理:', error);
+                            console.warn('公章绘制失败，已跳过:', error);
                             resolve('');
                         }
                     };
@@ -5279,15 +5332,28 @@
                 const nl2br = s => String(s == null ? '' : s)
                     .replace(/\r\n/g, '\n').split('\n').join('&#10;');
 
-                // 仅取当前机型图片；缺图或超时自动留空，不阻塞下载
-                const productImage = this.buildProductImageHtml(
-                    await this.loadProductImageDataUrl(currentQuote.selectedSeries, currentQuote.selectedModel)
+                // 三张图各自独立取用：机器图、水冷机图、公章。任一失败只留空，不阻塞下载
+                const waterCooler = currentQuote.selectedWaterCooler
+                    ? products.waterCoolers.find(wc => wc.id === currentQuote.selectedWaterCooler)
+                    : null;
+                const productImage = this.buildProductImageHtml(await this.renderImageToBox(
+                    await this.loadImageDataUrl(this.getProductImageUrl(currentQuote.selectedSeries, currentQuote.selectedModel)),
+                    PRODUCT_IMAGE_CONFIG.productBox
+                ));
+                const chillerImage = this.buildProductImageHtml(await this.renderImageToBox(
+                    await this.loadImageDataUrl(this.getChillerImageUrl(waterCooler)),
+                    PRODUCT_IMAGE_CONFIG.chillerBox
+                ));
+                const sealImage = this.buildProductImageHtml(
+                    await this.renderSeal(await this.loadImageDataUrl(PRODUCT_IMAGE_CONFIG.sealPath + 'seal.png'))
                 );
 
                 const vars = {
                     invoiceNo,
                     invoiceDate,
                     productImage,
+                    chillerImage,
+                    sealImage,
                     machineModel: baseVars.machineModel || '',
                     laserTube: baseVars.laserTube || '-',
                     platform: baseVars.platform || '-',
