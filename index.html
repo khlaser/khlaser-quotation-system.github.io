@@ -71,27 +71,10 @@
         }
         
         /* ==================== 布局与通用样式 ==================== */
-        .layout-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
         
-        .layout-col {
-            display: flex;
-            flex-direction: column;
-        }
         
-        .layout-center {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
         
         @media (max-width: 768px) {
-            .layout-row {
-                flex-direction: column;
-            }
             .btn {
                 padding: 10px 18px;
             }
@@ -147,30 +130,10 @@
             box-shadow: 0 8px 10px -1px rgba(0, 0, 0, 0.1);
         }
         
-        .card-header {
-            font-size: 1.25rem;
-            font-weight: bold;
-            margin-bottom: 12px;
-        }
         
-        .card-footer {
-            display: flex;
-            justify-content: flex-end;
-            gap: 10px;
-            margin-top: 16px;
-        }
         
-        .card-with-border {
-            border: 1px solid var(--gray-300);
-        }
         
-        .card-shadow-light {
-            box-shadow: var(--shadow-sm);
-        }
         
-        .card-shadow-heavy {
-            box-shadow: var(--shadow-lg);
-        }
         
         .card-title {
             font-size: 1.1rem;
@@ -456,18 +419,40 @@
             padding: 4px 8px;
             font-size: 0.72rem;
         }
-        
-        .btn-link {
-            background: transparent;
-            color: var(--primary-color);
-            text-decoration: underline;
+        /* 选项行：容器默认隐藏，显隐仍由 JS 通过 inline display 控制 */
+        .option-row {
+            display: none;
+            align-items: center;
+            gap: 12px;
+        }
+        /* 与上一块内容拉开间距的行 */
+        .option-row-spaced {
+            margin-top: 10px;
+        }
+        .option-row-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .option-row-label {
+            margin-bottom: 0;
+            white-space: nowrap;
+        }
+        .option-options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .option-badges {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
         }
         
-        .btn-disabled {
-            background-color: var(--gray-400);
-            color: var(--gray-600);
-            cursor: not-allowed;
-        }
+        
         
         footer {
             text-align: center;
@@ -509,16 +494,8 @@
             font-size: 0.9rem;
         }
         
-        .product-selection-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
         
         @media (max-width: 992px) {
-            .product-selection-grid {
-                grid-template-columns: 1fr;
-            }
             
             .machine-info-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -581,32 +558,9 @@
             font-size: 0.9rem;
         }
         
-        .price-display-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 10px 0;
-            padding: 10px;
-            background: var(--gray-100);
-            border-radius: 8px;
-        }
         
-        .price-display-label {
-            font-weight: 500;
-            color: var(--gray-700);
-            font-size: 0.85rem;
-        }
         
-        .price-display-value {
-            font-weight: 600;
-            font-size: 1rem;
-            color: var(--primary-color);
-        }
         
-        .btn-sm {
-            padding: 5px 10px;
-            font-size: 0.8rem;
-        }
         
         /* 汇率和价格来源同行 */
         .rate-price-row {
@@ -631,13 +585,6 @@
             width: 100%;
         }
         
-        .compact-card {
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            padding: 15px;
-            margin-bottom: 12px;
-        }
         
         /* 产品价格显示优化 */
         .product-price-display {
@@ -647,101 +594,24 @@
             margin-left: 5px;
         }
         
-        .section-title {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 10px;
-            color: var(--gray-900);
-            padding-bottom: 6px;
-            border-bottom: 1px solid var(--gray-200);
-        }
         
-        .template-list-item {
-            padding: 8px;
-            border: 1px solid var(--gray-200);
-            border-radius: 6px;
-            margin-bottom: 6px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
         
-        .template-list-item:hover {
-            background-color: var(--gray-100);
-        }
         
-        .template-actions {
-            display: flex;
-            gap: 5px;
-        }
         
-        .product-data-editor-form {
-            background-color: var(--gray-100);
-            padding: 12px;
-            border-radius: 8px;
-            margin-bottom: 12px;
-        }
         
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
         
         @media (max-width: 768px) {
-            .form-row {
-                grid-template-columns: 1fr;
-            }
         }
         
-        .product-list-table {
-            max-height: 250px;
-            overflow-y: auto;
-            margin-top: 12px;
-        }
         
         /* 紧凑表格样式 */
-        .compact-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.8rem;
-        }
         
-        .compact-table th, .compact-table td {
-            border: 1px solid var(--gray-300);
-            padding: 5px 6px;
-            text-align: left;
-        }
         
-        .compact-table th {
-            background-color: var(--gray-100);
-            font-weight: 600;
-        }
         
         /* 导入数据统计 */
-        .import-stats {
-            background: var(--gray-100);
-            padding: 8px;
-            border-radius: 8px;
-            margin-top: 8px;
-            font-size: 0.85rem;
-        }
         
-        .import-stats-item {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 4px;
-        }
         
-        .import-stats-label {
-            font-weight: 500;
-        }
         
-        .import-stats-value {
-            color: var(--primary-color);
-            font-weight: 600;
-        }
         
         .content-wrapper {
             flex: 1;
@@ -888,40 +758,10 @@
         }
         
         /* 模板选择模态框样式 */
-        .template-preview {
-            background-color: var(--gray-100);
-            padding: 10px;
-            border-radius: 6px;
-            margin-top: 8px;
-            max-height: 120px;
-            overflow-y: auto;
-            font-size: 0.85rem;
-            white-space: pre-wrap;
-            border: 1px solid var(--gray-200);
-        }
         
-        .template-meta {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.8rem;
-            color: var(--gray-600);
-            margin-top: 5px;
-        }
         
-        .template-select-btn {
-            margin-top: 10px;
-        }
         
         /* 错误提示样式 */
-        .error-message {
-            background-color: rgba(239, 68, 68, 0.1);
-            color: var(--danger-color);
-            padding: 8px 12px;
-            border-radius: 6px;
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            margin-bottom: 10px;
-            font-size: 0.85rem;
-        }
         
         /* ========== 新增：其他配件区域增强样式 ========== */
         
@@ -989,6 +829,36 @@
             padding: 12px;
             margin-bottom: 10px;
         }
+
+        /* 客户信息行：客户名称 + 贸易术语 */
+        .buyer-row {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .buyer-label {
+            margin-bottom: 0;
+            white-space: nowrap;
+        }
+
+        .buyer-input {
+            width: 260px;
+        }
+
+        .buyer-terms {
+            display: none;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .buyer-terms-options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
         
         .price-details-grid {
             display: grid;
@@ -1018,27 +888,8 @@
             color: var(--primary-color);
         }
         
-        .price-total-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 10px 0;
-            border-top: 2px solid var(--gray-300);
-            margin-top: 8px;
-            font-size: 1rem;
-            grid-column: 1 / -1;
-        }
         
-        .price-total-label {
-            font-weight: 700;
-            color: var(--gray-900);
-        }
         
-        .price-total-value {
-            font-weight: 700;
-            color: var(--primary-color);
-            font-size: 1.2rem;
-        }
         
         .total-highlight {
             font-weight: normal;
@@ -1158,40 +1009,40 @@
                             </div>
                             
                             <!-- 激光管选项 + 固定费用徽章（同一行） -->
-                            <div style="margin-top: 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-                                <div id="laserTubeContainer" style="display: none; align-items: center; gap: 12px;">
-                                    <label style="margin-bottom: 0; white-space: nowrap;">激光管选项</label>
-                                    <div id="laserTubeOptions" class="radio-group" style="display: flex; gap: 12px; flex-wrap: wrap;"></div>
+                            <div class="option-row-group">
+                                <div id="laserTubeContainer" class="option-row">
+                                    <label class="option-row-label">激光管选项</label>
+                                    <div id="laserTubeOptions" class="radio-group option-options"></div>
                                 </div>
                                 <!-- 固定费用必选徽章（由 FIXED_FEES 注册表自动渲染） -->
-                                <div id="fixedFeeBadges" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;"></div>
+                                <div id="fixedFeeBadges" class="option-badges"></div>
                             </div>
 
                             <!-- 工作台选项 -->
-                            <div id="platformContainer" style="margin-top: 10px; display: none; align-items: center; gap: 12px;">
-                                <label style="margin-bottom: 0; white-space: nowrap;">工作台选项</label>
-                                <div id="platformOptions" class="radio-group" style="display: flex; gap: 12px; flex-wrap: wrap;"></div>
+                            <div id="platformContainer" class="option-row option-row-spaced">
+                                <label class="option-row-label">工作台选项</label>
+                                <div id="platformOptions" class="radio-group option-options"></div>
                             </div>
 
                             <!-- Leadshine 电机驱动选项（仅 C / XC 系列显示） -->
-                            <div id="motorDriveContainer" style="margin-top: 10px; display: none; align-items: center; gap: 12px;">
-                                <label style="margin-bottom: 0; white-space: nowrap;">Leadshine电机驱动</label>
-                                <div id="motorDriveOptions" class="radio-group" style="display: flex; gap: 12px; flex-wrap: wrap;"></div>
+                            <div id="motorDriveContainer" class="option-row option-row-spaced">
+                                <label class="option-row-label">Leadshine电机驱动</label>
+                                <div id="motorDriveOptions" class="radio-group option-options"></div>
                             </div>
 
                             <!-- 场镜面积选项（仅 Fiber / UV / Co2 RF 打标机） -->
-                            <div id="workAreaContainer" style="margin-top: 10px; display: none; align-items: center; gap: 12px;">
-                                <label style="margin-bottom: 0; white-space: nowrap;">场镜面积</label>
-                                <div id="workAreaOptions" class="radio-group" style="display: flex; gap: 12px; flex-wrap: wrap;"></div>
+                            <div id="workAreaContainer" class="option-row option-row-spaced">
+                                <label class="option-row-label">场镜面积</label>
+                                <div id="workAreaOptions" class="radio-group option-options"></div>
                             </div>
                             
                             <!-- 客户信息：客户名称 + 贸易术语（写入形式发票） -->
-                            <div style="margin-top: 10px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-                                <label for="buyerName" style="margin-bottom: 0; white-space: nowrap;">客户名称</label>
-                                <input type="text" id="buyerName" placeholder="请输入客户名称" style="width: 260px;">
-                                <div id="tradeTermsContainer" style="display: none; align-items: center; gap: 12px;">
-                                    <label style="margin-bottom: 0; white-space: nowrap;">贸易术语</label>
-                                    <div id="tradeTermsOptions" class="radio-group" style="display: flex; gap: 12px; flex-wrap: wrap;"></div>
+                            <div class="buyer-row">
+                                <label for="buyerName" class="buyer-label">客户名称</label>
+                                <input type="text" id="buyerName" class="buyer-input" placeholder="请输入客户名称">
+                                <div id="tradeTermsContainer" class="buyer-terms">
+                                    <label class="buyer-label">贸易术语</label>
+                                    <div id="tradeTermsOptions" class="radio-group buyer-terms-options"></div>
                                 </div>
                             </div>
 
@@ -1430,7 +1281,7 @@
         </div>
         
         <footer>
-            <p>© 2026 KH Laser 报价系统 | 版本 <span id="appVersion">2.9.23</span></p>
+            <p>© 2026 KH Laser 报价系统 | 版本 <span id="appVersion">2.9.36</span></p>
         </footer>
     </div>
 
@@ -1656,6 +1507,77 @@
         // 新增一个选项组只需在此追加一条记录：渲染、隐藏、统一重置、模板变量自动生效。
         // containerId/optionsId 由 HTML 提供；selectedField 自动纳入 SELECTION_DEFAULTS 的重置流程；
         // templateKey 会自动注入同名模板变量（如 {workArea}）。
+        // 形式发票 B10 规格文案：按系列分组，条目间用 &#10; 换行（Excel 单元格内换行）
+        const INVOICE_SPEC_SETS = {
+            // A / B1 / 1325C / New Desktop 共用（CO2 常规配置）
+            co2: [
+                'Model {machineModel} laser machine',
+                '({laserTube} laser tube)',
+                '1.Ruida 8445 control system',
+                '2.Linear Guides 15mm',
+                '3.Red light positioning',
+                '4.57 stepper motor',
+                '5.Leadshine driver',
+                '6. Front and rear feed inlets',
+                '7.{platform} work table',
+                '8.Plywood box packaging',
+                '9.Electric lifting 22cm'
+            ],
+            // C / XC 共用（0.915 米激光切割机配置）
+            cxc: [
+                'Model {machineModel} laser machine',
+                '({laserTube} laser tube)',
+                '1.Ruida 8445 control system',
+                '2. Linear guide rail 15mm',
+                '3.Red light positioning',
+                '4.Leadshine {motorDrive} motor and drive',
+                '5.Front and rear loading ports',
+                '6.{platform}',
+                '7.Safety Indicator Light',
+                '8.Reduction wheel',
+                '9.Electric lifting platform',
+                '10. Plywood box Packaging'
+            ],
+            // 1325C 专用（1300*2500mm 大幅面机型）
+            big1325c: [
+                'Model {machineModel},',
+                '{laserTube} Laser Tube',
+                '1.Ruida 8445 control system',
+                '2. X axis 15mm, Y axis 20mm Linear Guides',
+                '3.Red light positioning',
+                '4. X axis: big 57 stepper motor',
+                '5. Y axis: 86 stepper motor',
+                '6. Leadshine drive',
+                '7. High quality 101.6mm Focus Lens',
+                '8.Plywood Box packaging',
+                '9.Working area 1300*2500mm',
+                '10.{platform}'
+            ],
+            // Fiber / UV / Co2 RF 打标机共用（激光打标机配置）
+            marker: [
+                'Model {machineModel} laser machine',
+                'style: {style}',
+                '1. Blue and white casing',
+                '2. SINO RC1001 Galvanometer',
+                '3. Field lens {workArea}',
+                '4. JCZ Genuine Board Card',
+                '5. compatible with Lightburn'
+            ]
+        };
+        // 系列 → 规格文案分组
+        const INVOICE_SPEC_GROUP = {
+            'C': 'cxc',
+            'XC': 'cxc',
+            '1325C': 'big1325c',
+            'Fiber': 'marker',
+            'UV': 'marker',
+            'Co2 RF': 'marker'
+        };
+        function getInvoiceSpecBlock(series) {
+            const group = INVOICE_SPEC_GROUP[series] || 'co2';
+            return INVOICE_SPEC_SETS[group].join('&#10;');
+        }
+
         // 形式发票 B11 标准配件文案：按系列分组，条目间用 &#10; 换行（Excel 单元格内换行）
         const INVOICE_ACCESSORY_SETS = {
             // A / B1 / C / XC / 1325C / New Desktop 共用
@@ -2326,7 +2248,7 @@
 9.Electric lifting 22cm
 
 Standard accessories：
-①{waterCooler} Industry Chiller
+①{chillerLine}
 ②{airPump} air pump
 ③Maintenance tool
 ④{fan} exhaust fan
@@ -2345,24 +2267,33 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
             {
                 id: 'template2',
                 name: 'C系列报价模板',
-                content: `Model {machineModel}，{laserTube} Laser Tube
- packing size: {packingSize} cm
- weight: {actualWeight}
- with {waterCooler} industry chiller,  {standardAccessories}
+                content: `Model {machineModel} laser machine
+({laserTube} laser tube)
+1.Ruida 8445 control system
+2. Linear guide rail 15mm
+3.Red light positioning
+4.Leadshine {motorDrive} motor and drive
+5.Front and rear loading ports
+6.{platform}
+7.Safety Indicator Light
+8.Reduction wheel
+9.Electric lifting platform
+10. Plywood box Packaging
 
- 1. Ruida 8445 control system
- 2. Linear Guides 15mm
- 3. Red light positioning
- 4. Leadshine {motorDrive} motor and driver
- 5. {fan} Exhaust fan and {airPump} air pump
- 6. {platform} 
- 7. Plywood box packaging
- 8. Reduction wheel
- 9. Electric Lifting Platform 45cm
-10.Safety Indicator Light
-11. Front and rear loading ports 
- ==================
- Total price: {totalUSD}`,
+Standard accessories：
+①{chillerLine}
+②{airPump} air pump
+③Maintenance tool
+④{fan} exhaust fan
+⑤Rubber smoke exhaust pipe
+⑥Power cord
+⑦Data transmission line
+⑧USB flash drive and Software
+
+{packingSize} cm   {CBM}  {actualWeight}
+
+==================
+For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
                 lastUsed: null
             },
             {
@@ -2408,24 +2339,33 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
             {
                 id: 'template6',
                 name: 'XC系列报价模板',
-                content: `Model {machineModel}，{laserTube} Laser Tube
- packing size: {packingSize} cm
- weight: {actualWeight}
- with {waterCooler} industry chiller,  {standardAccessories}
+                content: `Model {machineModel} laser machine
+({laserTube} laser tube)
+1.Ruida 8445 control system
+2. Linear guide rail 15mm
+3.Red light positioning
+4.Leadshine {motorDrive} motor and drive
+5.Front and rear loading ports
+6.{platform}
+7.Safety Indicator Light
+8.Reduction wheel
+9.Electric lifting platform
+10. Plywood box Packaging
 
- 1. Ruida 8445 control system
- 2. Linear Guides 15mm
- 3. Red light positioning
- 4. Leadshine {motorDrive} motor and driver
- 5. {fan} Exhaust fan and {airPump} air pump
- 6. {platform}
- 7. Plywood box packaging
- 8. Reduction wheel
- 9. Electric Lifting Platform 30cm
-10.Safety Indicator Light
-11. Front and rear loading ports
- ==================
- Total price: {totalUSD}`,
+Standard accessories：
+①{chillerLine}
+②{airPump} air pump
+③Maintenance tool
+④{fan} exhaust fan
+⑤Rubber smoke exhaust pipe
+⑥Power cord
+⑦Data transmission line
+⑧USB flash drive and Software
+
+{packingSize} cm   {CBM}  {actualWeight}
+
+==================
+For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
                 lastUsed: null
             },
             {
@@ -2499,7 +2439,7 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
 </tr>
 <tr style="height:217px">
 <td rowspan="2" style="border:1px solid #000;text-align:center;vertical-align:middle;">1</td>
-<td style="border:1px solid #000;text-align:left;vertical-align:top;">Model {machineModel} laser machine&#10;({laserTube} laser tube)&#10;1.Ruida 8445 control system&#10;2.Linear Guides 15mm&#10;3.Red light positioning&#10;4.57 stepper motor&#10;5.Leadshine driver&#10;6. Front and rear feed inlets&#10;7.{platform} work table&#10;8.Plywood box packaging&#10;9.Electric lifting 22cm</td>
+<td style="border:1px solid #000;text-align:left;vertical-align:top;">{machineSpecBlock}</td>
 <td style="border:1px solid #000;text-align:center;vertical-align:middle;">{productImage}</td>
 <td rowspan="2" style="border:1px solid #000;text-align:center;vertical-align:middle;">{packingSize} cm&#10;&#10;{CBM}&#10;&#10;{actualWeight}</td>
 <td rowspan="2" style="border:1px solid #000;text-align:center;vertical-align:middle;">{quantity}</td>
@@ -2548,6 +2488,8 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
             sealPath: './images/seal/',
             // 首次访问没有缓存时可能较慢，30 秒超时；失败仅留空，不影响发票其他内容
             timeout: 30000,
+            // 图片缓存条数上限：一次导出最多用到 3 张，20 条足够且不会持续占用内存
+            cacheLimit: 20,
             // 画布尺寸与模板单元格（237×217 / 237×176）一致，透明底保证单元格边框透出
             productBox: { width: 224, height: 216, padding: 6 },
             chillerBox: { width: 224, height: 175, padding: 6 },
@@ -2573,7 +2515,7 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
         // 必须同时更新此版本号，用户刷新页面才会自动加载新数据。
         // 用户的汇率和手续费设置不受影响，始终保留。
         // 页脚显示的版本号由此处自动同步，无需另外修改 HTML。
-        const DATA_VERSION = '2.9.30';
+        const DATA_VERSION = '2.9.36';
         const DEFAULT_EXCHANGE_RATE = 6.6;
         const DEFAULT_SERVICE_FEE_RATE = 0.03;   // 3%
 
@@ -2622,7 +2564,6 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
                 getServiceFeeRate() { return this.data.serviceFeeRate; },
                 getMachines() { return this.data.machines; },
                 getProducts() { return this.data.products; },
-                getTemplates() { return this.data.templates; },
                 getCurrentQuote() { return this.data.currentQuote; },
 
                 // 机器数据操作（界面不提供机器编辑，仅保留查询能力）
@@ -2907,9 +2848,23 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
                     try {
                         const container = document.getElementById('notificationContainer');
                         if (!container) return;
-                        
+
+                        // 同内容通知复用：连续输入等高频场景只保留一条并重置计时，
+                        // 避免通知堆积和未清理的定时器
+                        const notifyKey = `${type}|${title}|${message}`;
+                        const existing = Array.from(container.children)
+                            .find(el => el.dataset && el.dataset.notifyKey === notifyKey);
+                        if (existing) {
+                            this.clearNotificationTimers(existing);
+                            existing.style.animation = '';
+                            container.appendChild(existing);
+                            this.scheduleRemoval(existing, duration);
+                            return existing;
+                        }
+
                         const notification = document.createElement('div');
                         notification.className = `notification notification-${type}`;
+                        notification.dataset.notifyKey = notifyKey;
                         
                         const iconMap = {
                             success: 'fas fa-check-circle',
@@ -2939,26 +2894,38 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
                         const closeBtn = notification.querySelector('.notification-close');
                         closeBtn.addEventListener('click', () => this.removeNotification(notification));
                         
-                        if (duration > 0) {
-                            setTimeout(() => this.removeNotification(notification), duration);
-                        }
+                        this.scheduleRemoval(notification, duration);
                         
                         return notification;
                     } catch (error) {
                         console.error('显示通知失败:', error);
                     }
                 },
-                
+
+                // 记录自动关闭定时器，便于关闭或复用时统一清理
+                scheduleRemoval(notification, duration) {
+                    if (!(duration > 0)) return;
+                    notification._timers = notification._timers || [];
+                    notification._timers.push(setTimeout(() => this.removeNotification(notification), duration));
+                },
+
+                clearNotificationTimers(notification) {
+                    if (!notification || !notification._timers) return;
+                    notification._timers.forEach(id => clearTimeout(id));
+                    notification._timers = [];
+                },
+
                 removeNotification(notification) {
                     try {
                         if (!notification || !notification.parentNode) return;
-                        
+
+                        this.clearNotificationTimers(notification);
                         notification.style.animation = 'fadeOut 0.3s ease-out';
-                        setTimeout(() => {
+                        notification._timers = [setTimeout(() => {
                             if (notification.parentNode) {
                                 notification.parentNode.removeChild(notification);
                             }
-                        }, 300);
+                        }, 300)];
                     } catch (error) {
                         console.error('移除通知失败:', error);
                     }
@@ -2974,10 +2941,6 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
                 
                 showError(message, title = '错误') {
                     return this.showNotification(title, message, 'danger');
-                },
-                
-                showInfo(message, title = '信息') {
-                    return this.showNotification(title, message, 'info');
                 }
             };
             
@@ -3000,8 +2963,8 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
                     return CalculationEngine.formatPrice(price);
                 },
                 
-                // 统一模板变量生成入口
-                generateTemplateVariables(template, quoteData, products, calculated) {
+                // 统一模板变量生成入口（对象参数）
+                generateTemplateVariables({ template, quote: quoteData, products, calculated }) {
                     try {
                         // 机器型号（完整型号信息）
                         let machineModel = '';
@@ -3072,9 +3035,14 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
                         
                         // 水冷机选择
                         let waterCooler = '未选择';
+                        // 水冷机展示行：有选择时带 Industry Chiller 后缀，未选择时统一输出 water pump
+                        let chillerLine = 'water pump';
                         if (quoteData.selectedWaterCooler) {
                             const wc = products.waterCoolers.find(w => w.id === quoteData.selectedWaterCooler);
-                            if (wc) waterCooler = wc.name;
+                            if (wc) {
+                                waterCooler = wc.name;
+                                chillerLine = wc.name + ' Industry Chiller';
+                            }
                         }
                         
                         // 标准配件选择清单
@@ -3109,6 +3077,7 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
                             airPump,
                             fan,
                             waterCooler,
+                            chillerLine,
                             standardAccessories,
                             otherAccessories,
                             totalCNY: `¥${calculated.totalCNY}`,
@@ -3135,15 +3104,15 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
                     }
                 },
                 
-                // 生成模板替换内容
-                generateTemplateContent(template, quoteData, products, calculated) {
+                // 生成模板替换内容（对象参数）
+                generateTemplateContent({ template, quote: quoteData, products, calculated }) {
                     try {
                         if (!template || !template.content) return '';
                         
                         let content = template.content;
                         
                         // 使用统一的变量生成器
-                        const variables = this.generateTemplateVariables(template, quoteData, products, calculated);
+                        const variables = this.generateTemplateVariables({ template, quote: quoteData, products, calculated });
                         
                         // 执行替换（内联正则表达式转义逻辑）
                         Object.keys(variables).forEach(key => {
@@ -3176,7 +3145,11 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
                         domesticShipping: parseFloat(document.getElementById('domesticShipping').value) || 0,
                         otherFees: parseFloat(document.getElementById('otherFees').value) || 0,
                         otherFees2: parseFloat(document.getElementById('otherFees2').value) || 0,
-                        quantity: parseInt(document.getElementById('quantity').value) || 1,
+                        // 数量：非法或小于 1 时回退为 1（保持原有行为，但不再把 0 静默吞成 1）
+                        quantity: (() => {
+                            const raw = parseInt(document.getElementById('quantity').value, 10);
+                            return Number.isFinite(raw) && raw > 0 ? raw : 1;
+                        })(),
                         intlShippingType: document.getElementById('intlShippingType').value,
                         intlUnitPrice: parseFloat(document.getElementById('intlUnitPrice').value) || 0,
                         selectedProvince: document.getElementById('provinceValue').value,
@@ -4206,14 +4179,19 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
                             const priceSource = currentQuote.priceSource;
                             
                             // 使用统一的价格计算入口
-                            const calculated = CalculationEngine.calculateFullQuote(currentQuote, products, exchangeRate, priceSource);
+                            const calculated = CalculationEngine.calculateFullQuote({
+                                quote: currentQuote,
+                                products,
+                                exchangeRate,
+                                priceSource
+                            });
                             
-                            const filledContent = QuoteModule.generateTemplateContent(
-                                selectedTemplate, 
-                                currentQuote, 
-                                products, 
+                            const filledContent = QuoteModule.generateTemplateContent({
+                                template: selectedTemplate,
+                                quote: currentQuote,
+                                products,
                                 calculated
-                            );
+                            });
                             
                             document.getElementById('selectedTemplateName').textContent = this.safeHtml(selectedTemplate.name);
                             document.getElementById('selectedTemplateContent').textContent = filledContent;
@@ -4702,6 +4680,28 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
 
         // ==================== 新增：统一计算引擎模块 ====================
         const CalculationEngine = (function() {
+            /**
+             * 金额唯一出口：人民币/美元最终总价只在这里计算，页面显示与模板/发票共用
+             * @param {Object} p 参数对象
+             * @param {number} p.subtotalCNY 单台人民币小计（未乘数量、未含美金费用）
+             * @param {number} p.quantity 数量
+             * @param {number} p.otherFee2USD 单台美金费用（美元）
+             * @param {number} p.feeRate 手续费率（小数）
+             * @param {number} p.exchangeRate 汇率
+             * @returns {{totalCNY:number,totalUSD:number}}
+             */
+            function computeFinalTotals({ subtotalCNY, quantity, otherFee2USD, feeRate, exchangeRate }) {
+                // 防止分母为0或负数
+                const divisor = (1 - feeRate) <= 0 ? 0.01 : (1 - feeRate);
+                // 每 1 美元对应的人民币基数：USD = CNY / denom，反向即 CNY = USD × denom
+                const denom = divisor * exchangeRate;
+                // 美金费用按数量折算回人民币后并入人民币总额，保证两侧口径一致
+                const cnyFromUsdFee = otherFee2USD * quantity * denom;
+                const totalCNY = Math.ceil(subtotalCNY * quantity + cnyFromUsdFee);
+                const totalUSD = Math.ceil(totalCNY / denom);
+                return { totalCNY, totalUSD };
+            }
+
             // 状态对象
             const AppState = {
                 // 基础状态
@@ -4768,20 +4768,16 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
                            this.otherFee;
                 },
                 
-                // 第二层：计算最终总价（考虑数量）
+                // 第二层：计算最终总价（考虑数量）——统一走 computeFinalTotals
                 calculateFinalTotal() {
-                    const subtotal = this.calculateSubtotal();
-                    const exchangeRate = KHQuoteSystem.DataModule.getExchangeRate();
-                    const feeRate = KHQuoteSystem.DataModule.getServiceFeeRate();   // 获取手续费率（小数）
-                    // 防止分母为0或负数
-                    const divisor = (1 - feeRate) <= 0 ? 0.01 : (1 - feeRate);
-                    // 每 1 美元对应的人民币基数：USD = CNY / denom，反向即 CNY = USD × denom
-                    const denom = divisor * exchangeRate;
-                    // 美金费用按数量折算回人民币后并入人民币总额，保证两侧口径一致
-                    const cnyFromUsdFee = this.otherFee2 * this.quantity * denom;
-                    const totalCNY = Math.ceil(subtotal * this.quantity + cnyFromUsdFee);
-                    const totalUSD = Math.ceil(totalCNY / denom);
-                    return { cny: totalCNY, usd: totalUSD, rawCNY: totalCNY, rawUSD: totalUSD };
+                    const totals = computeFinalTotals({
+                        subtotalCNY: this.calculateSubtotal(),
+                        quantity: this.quantity,
+                        otherFee2USD: this.otherFee2,
+                        feeRate: KHQuoteSystem.DataModule.getServiceFeeRate(),
+                        exchangeRate: KHQuoteSystem.DataModule.getExchangeRate()
+                    });
+                    return { cny: totals.totalCNY, usd: totals.totalUSD, rawCNY: totals.totalCNY, rawUSD: totals.totalUSD };
                 },
                 
                 // 获取完整状态
@@ -5074,16 +5070,17 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
                     return isNaN(shipping) ? 0 : Math.ceil(shipping);
                 },
                 
-                // 价格输入校验
-                validatePriceInputs(quoteData, exchangeRate) {
+                // 价格输入校验（对象参数）
+                validatePriceInputs({ quote: quoteData, exchangeRate }) {
                     if (exchangeRate <= 0) {
                         throw new Error('汇率必须大于0');
                     }
                     if (exchangeRate > 100) {
                         throw new Error('汇率值异常，请检查');
                     }
-                    const quantity = parseInt(quoteData.quantity) || 1;
-                    if (quantity <= 0) {
+                    // 严格校验：0、负数、非数字都必须拦截（此前 || 1 会让该分支永远不成立）
+                    const quantity = Number(quoteData.quantity);
+                    if (!Number.isFinite(quantity) || quantity <= 0) {
                         throw new Error('数量必须大于0');
                     }
                     const shipping = parseFloat(quoteData.internationalShipping) || 0;
@@ -5092,11 +5089,11 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
                     }
                 },
                 
-                // 计算完整报价
-                calculateFullQuote(quoteData, products, exchangeRate, priceSource) {
+                // 计算完整报价（对象参数，避免位置参数顺序错误）
+                calculateFullQuote({ quote: quoteData, products, exchangeRate, priceSource }) {
                     try {
                         // 输入校验
-                        this.validatePriceInputs(quoteData, exchangeRate);
+                        this.validatePriceInputs({ quote: quoteData, exchangeRate });
 
                         let totalCNY = 0;
                         let machinePrice = 0;
@@ -5164,17 +5161,20 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
                         shippingTotal = internationalShipping + domesticShipping;
                         otherFeesPrice = otherFees;
 
-                        totalCNY += internationalShipping + domesticShipping + otherFees;
-                        totalCNY *= quantity;
+                        // 单台人民币小计（未乘数量），最终总价统一交给 computeFinalTotals
+                        const subtotalCNY = totalCNY + internationalShipping + domesticShipping + otherFees;
 
                         const feeRate = KHQuoteSystem.DataModule.getServiceFeeRate();
-                        const divisor = (1 - feeRate) <= 0 ? 0.01 : (1 - feeRate);
-                        // 每 1 美元对应的人民币基数：USD = CNY / denom，反向即 CNY = USD × denom
-                        const denom = divisor * exchangeRate;
-                        // 美金费用反向折算回人民币后并入总额，人民币总额向上取整，美元总额保持取整规则
-                        const cnyFromUsdFee = otherFees2 * quantity * denom;
-                        totalCNY = Math.ceil(totalCNY + cnyFromUsdFee);
-                        const totalUSD = Math.ceil(totalCNY / denom);
+                        // 统一出口：人民币/美元最终总价只由 computeFinalTotals 计算
+                        const totals = computeFinalTotals({
+                            subtotalCNY,
+                            quantity,
+                            otherFee2USD: otherFees2,
+                            feeRate,
+                            exchangeRate
+                        });
+                        totalCNY = totals.totalCNY;
+                        const totalUSD = totals.totalUSD;
 
                         return {
                             totalCNY: this.formatPrice(totalCNY),
@@ -5295,20 +5295,20 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
                 const exchangeRate = KHQuoteSystem.DataModule.getExchangeRate();
                 const priceSource = currentQuote.priceSource;
 
-                const calculated = KHQuoteSystem.CalculationEngine.calculateFullQuote(
-                    currentQuote,
+                const calculated = KHQuoteSystem.CalculationEngine.calculateFullQuote({
+                    quote: currentQuote,
                     products,
                     exchangeRate,
                     priceSource
-                );
+                });
 
                 // 生成模板内容
-                const filledContent = KHQuoteSystem.QuoteModule.generateTemplateContent(
-                    selectedTemplate,
-                    currentQuote,
+                const filledContent = KHQuoteSystem.QuoteModule.generateTemplateContent({
+                    template: selectedTemplate,
+                    quote: currentQuote,
                     products,
                     calculated
-                );
+                });
 
                 // 复制到剪贴板
                 try {
@@ -5355,12 +5355,23 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
                 if (productImageCache.has(url)) return productImageCache.get(url);
 
                 const controller = new AbortController();
-                const timer = setTimeout(() => controller.abort(), PRODUCT_IMAGE_CONFIG.timeout);
+                let timedOut = false;
+                const timer = setTimeout(() => {
+                    timedOut = true;
+                    controller.abort();
+                }, PRODUCT_IMAGE_CONFIG.timeout);
                 try {
                     const response = await fetch(url, { signal: controller.signal });
-                    if (!response.ok) return '';
+                    if (!response.ok) {
+                        // 图片确实不存在：不写缓存，补图后下次导出可自动生效
+                        console.warn(`图片不存在（HTTP ${response.status}），已按空白处理:`, url);
+                        return '';
+                    }
                     const blob = await response.blob();
-                    if (!blob.type.startsWith('image/') || blob.size === 0) return '';
+                    if (!blob.type.startsWith('image/') || blob.size === 0) {
+                        console.warn(`图片内容无效（type=${blob.type || '未知'}, size=${blob.size}），已按空白处理:`, url);
+                        return '';
+                    }
 
                     const dataUrl = await new Promise((resolve, reject) => {
                         const reader = new FileReader();
@@ -5368,10 +5379,19 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
                         reader.onerror = reject;
                         reader.readAsDataURL(blob);
                     });
+                    // 缓存条数上限：超出后淘汰最早写入的一项，避免长时间使用后内存持续增长
+                    if (productImageCache.size >= PRODUCT_IMAGE_CONFIG.cacheLimit) {
+                        const oldestKey = productImageCache.keys().next().value;
+                        if (oldestKey !== undefined) productImageCache.delete(oldestKey);
+                    }
                     productImageCache.set(url, dataUrl);
                     return dataUrl;
                 } catch (error) {
-                    console.warn('图片加载失败，已按空白处理:', url, error);
+                    if (timedOut) {
+                        console.warn(`图片加载超时（${PRODUCT_IMAGE_CONFIG.timeout}ms），已按空白处理:`, url);
+                    } else {
+                        console.warn('图片加载失败（网络或读取异常），已按空白处理:', url, error);
+                    }
                     return '';
                 } finally {
                     clearTimeout(timer);
@@ -5465,13 +5485,19 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
                     return;
                 }
 
-                const calculated = KHQuoteSystem.CalculationEngine.calculateFullQuote(
-                    currentQuote, products, exchangeRate, priceSource
-                );
+                const calculated = KHQuoteSystem.CalculationEngine.calculateFullQuote({
+                    quote: currentQuote,
+                    products,
+                    exchangeRate,
+                    priceSource
+                });
 
-                const baseVars = KHQuoteSystem.QuoteModule.generateTemplateVariables(
-                    { content: '' }, currentQuote, products, calculated
-                );
+                const baseVars = KHQuoteSystem.QuoteModule.generateTemplateVariables({
+                    template: { content: '' },
+                    quote: currentQuote,
+                    products,
+                    calculated
+                });
 
                 const machine = currentQuote.selectedMachine;
                 const totalUSD = String(calculated.totalUSD).replace(/,/g, '');
@@ -5513,11 +5539,16 @@ For {buyerName}，{tradeTerms} Total price: {totalUSD}`,
                 );
 
                 const vars = {
-                    // 必须首位替换：该文案内含 {waterCooler}/{airPump}/{fan}，需在后续变量替换前展开
+                    // 前两位必须优先替换：两块文案内部还含 {machineModel}/{waterCooler} 等变量
+                    machineSpecBlock: getInvoiceSpecBlock(
+                        currentQuote.selectedSeries || (machine && machine.series) || ''
+                    ),
                     standardAccessoriesBlock: getInvoiceAccessoryBlock(
                         currentQuote.selectedSeries || (machine && machine.series) || '',
                         !!currentQuote.selectedWaterCooler
                     ),
+                    // 选项组变量（motorDrive / workArea / style 等）与报价模板共用同一来源
+                    ...baseVars,
                     invoiceNo,
                     invoiceDate,
                     // 客户名称与贸易术语：客户名空时仅保留 "THE BUYER:"，术语默认 EXW
